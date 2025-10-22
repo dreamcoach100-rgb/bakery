@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>도시 속의 미식 복합 공간 | [레스토랑 이름]</title>
+    <!-- Tailwind CSS CDN 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 폰트 설정: Inter 폰트를 기본으로 사용합니다. -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Sans+KR:wght@100..900&display=swap');
+        body {
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+        }
+        .video-container {
+            position: relative;
+            overflow: hidden;
+            height: 100vh;
+        }
+        .video-container video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+        }
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            z-index: 0;
+        }
+        .section-video {
+            min-height: 50vh;
+            max-width: 100%;
+            display: block;
+            object-fit: cover;
+            border-radius: 0.75rem; /* rounded-xl */
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Hero Section: 비디오 배경 -->
+    <header class="video-container relative text-white">
+        <video id="heroVideo" autoplay loop muted playsinline>
+            <!-- 가장 대표적인 분위기를 보여줄 vid01.mp4를 히어로 배경으로 사용 -->
+            <source src="vid01.mp4" type="video/mp4">
+            죄송합니다. 이 브라우저는 비디오를 지원하지 않습니다.
+        </video>
+        <div class="overlay"></div>
+        <div class="container mx-auto flex h-full items-center justify-center p-6 text-center relative z-10">
+            <div class="max-w-4xl bg-black/50 p-8 md:p-12 rounded-xl shadow-2xl backdrop-blur-sm">
+                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-4 animate-fadeIn">
+                    도시 속의 오아시스, [레스토랑 이름]
+                </h1>
+                <p class="text-xl md:text-2xl font-light mb-8">
+                    미식, 문화, 그리고 휴식을 한 곳에서 경험하세요.
+                </p>
+                <a href="#sections" class="inline-block px-8 py-3 text-lg font-semibold bg-red-600 hover:bg-red-700 transition duration-300 rounded-full shadow-lg transform hover:scale-105">
+                    공간 둘러보기
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Content Sections -->
+    <main id="sections" class="container mx-auto py-16 px-4 md:px-8">
+
+        <!-- Section 1: 프리미엄 다이닝 (vid01.mp4) -->
+        <section class="mb-24 bg-white p-6 md:p-12 rounded-3xl shadow-xl transition duration-500 hover:shadow-2xl flex flex-col md:flex-row items-center gap-8" data-aos="fade-up">
+            <div class="md:w-1/2 w-full">
+                <h2 class="text-4xl font-bold mb-4 text-red-600">01. 프리미엄 다이닝</h2>
+                <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+                    최고의 셰프가 제철 식재료로 선사하는 창의적인 요리를 경험하세요. 기념일, 비즈니스 미팅 등 특별한 순간을 위한 완벽한 공간입니다.
+                </p>
+                <ul class="list-disc list-inside space-y-2 text-gray-700">
+                    <li>시그니처 코스 요리</li>
+                    <li>세계적인 와인 페어링</li>
+                    <li>프라이빗 룸 완비</li>
+                </ul>
+            </div>
+            <div class="md:w-1/2 w-full shadow-2xl rounded-xl">
+                <video class="section-video" autoplay loop muted playsinline>
+                    <source src="vid01.mp4" type="video/mp4">
+                    비디오를 로드할 수 없습니다.
+                </video>
+            </div>
+        </section>
+
+        <!-- Section 2: 아늑한 라운지 & 카페 (vid02.mp4) -->
+        <section class="mb-24 bg-white p-6 md:p-12 rounded-3xl shadow-xl transition duration-500 hover:shadow-2xl flex flex-col md:flex-row-reverse items-center gap-8" data-aos="fade-up">
+            <div class="md:w-1/2 w-full">
+                <h2 class="text-4xl font-bold mb-4 text-red-600">02. 아늑한 라운지 & 카페</h2>
+                <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+                    여유로운 커피 한 잔과 달콤한 디저트, 편안한 소파. 도심 속 쉼터에서 재충전의 시간을 가져보세요. 가벼운 브런치도 준비되어 있습니다.
+                </p>
+                <ul class="list-disc list-inside space-y-2 text-gray-700">
+                    <li>전문 바리스타의 스페셜티 커피</li>
+                    <li>수제 베이커리 및 디저트</li>
+                    <li>자유로운 대화 공간</li>
+                </ul>
+            </div>
+            <div class="md:w-1/2 w-full shadow-2xl rounded-xl">
+                <video class="section-video" autoplay loop muted playsinline>
+                    <source src="vid02.mp4" type="video/mp4">
+                    비디오를 로드할 수 없습니다.
+                </video>
+            </div>
+        </section>
+
+        <!-- Section 3: 특별한 이벤트 공간 (vid03.mp4) -->
+        <section class="mb-16 bg-white p-6 md:p-12 rounded-3xl shadow-xl transition duration-500 hover:shadow-2xl flex flex-col md:flex-row items-center gap-8" data-aos="fade-up">
+            <div class="md:w-1/2 w-full">
+                <h2 class="text-4xl font-bold mb-4 text-red-600">03. 특별한 이벤트 공간</h2>
+                <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+                    세미나, 워크숍, 소규모 웨딩, 파티 등 다양한 목적에 맞는 맞춤형 공간을 제공합니다. 전문 이벤트팀이 성공적인 행사를 도와드립니다.
+                </p>
+                <ul class="list-disc list-inside space-y-2 text-gray-700">
+                    <li>최신 AV 시스템 제공</li>
+                    <li>맞춤형 케이터링 서비스</li>
+                    <li>유연한 공간 분할</li>
+                </ul>
+            </div>
+            <div class="md:w-1/2 w-full shadow-2xl rounded-xl">
+                <video class="section-video" autoplay loop muted playsinline>
+                    <source src="vid03.mp4" type="video/mp4">
+                    비디오를 로드할 수 없습니다.
+                </video>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="text-center bg-red-600 text-white p-10 rounded-2xl shadow-xl">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">지금, 당신의 특별한 경험을 예약하세요.</h2>
+            <p class="text-xl mb-6">전화 문의: 02-1234-5678</p>
+            <a href="#" class="inline-block px-10 py-4 text-xl font-bold bg-white text-red-600 hover:bg-gray-100 transition duration-300 rounded-full shadow-2xl transform hover:scale-105">
+                온라인 예약하기
+            </a>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 px-4 mt-16">
+        <div class="container mx-auto text-center text-sm">
+            <p class="mb-2">© 2024 [레스토랑 이름]. All rights reserved.</p>
+            <p>서울시 강남구 [상세 주소] | 이메일: info@restaurant.com</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for smoother scrolling and video control (optional, but good practice) -->
+    <script>
+        // 비디오 재생 오류 처리 및 기본 로딩 최적화
+        document.addEventListener('DOMContentLoaded', () => {
+            const videos = document.querySelectorAll('video');
+            videos.forEach(video => {
+                // 비디오 메타데이터 로드 후 재생 시도
+                video.addEventListener('loadedmetadata', () => {
+                    video.play().catch(error => {
+                        console.log('Video autoplay blocked, user interaction required.', error);
+                        // 모바일 환경 등에서 자동 재생이 차단될 수 있으므로 사용자에게 메시지를 보여줄 수 있습니다.
+                        // 이 예제에서는 자동 재생이 안 될 경우 그냥 둡니다.
+                    });
+                });
+            });
+
+            // 부드러운 스크롤 (CTA 버튼 클릭 시)
+            document.querySelector('a[href="#sections"]').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('sections').scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
